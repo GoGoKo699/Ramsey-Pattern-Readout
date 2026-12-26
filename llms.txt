@@ -1,0 +1,24 @@
+# Ramsey Pattern Readout
+
+Recover the entire fixed binary phase pattern up to one global complement. Each shot supplies one equatorial qubit per labelled site with a fresh common unknown uniform phase. All sites count.
+
+## Start here
+- [Main result](README.md)
+- [Scientific argument and two-site example](science/README.md)
+- [Inputs, losses, access and minimax reduction](science/model.md)
+
+## Proofs and resources
+- [Optimal fixed-shot success and leading error](science/collective.md)
+- [Coherent XOR decoder, counters and implementation costs](science/decoder.md)
+- [Two-shot upper bound for separability across fixed disjoint blocks](science/separated.md)
+- [Three-shot calibration from agreement sites](science/adaptive.md)
+- [Independent noise conditions and refinement without known flip rate](science/noise.md)
+
+## Learn and reproduce
+- [Reference-frame bridge](learning/ANCHOR_BRIDGE.md)
+- [Thirty questions in dependency order](learning/MILESTONES.md)
+- [Attribution and closest comparisons](references/RELATED_WORK.md)
+- [Bibliography](references/references.bib)
+- [Tests, parameters and limits](verification/README.md)
+
+The two-shot block ceiling bounds a limit superior. Its attainability is open. The gate count assumes ideal rotations and arbitrary connectivity. Individual analyzers require classical feedback and storage of unread qubits. Reliability concerns the full pattern, with independent flips treated separately from the shared phase.
