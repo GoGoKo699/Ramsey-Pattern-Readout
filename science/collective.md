@@ -16,7 +16,7 @@ For each fixed integer $`t\ge 2`$ as $`n\to\infty`$,
 +O_t\!\left(n^{-2(t-1)}\right).
 ```
 
-These optima hold for the uniform prior and for the worst word. The [two-snapshot decoder](decoder.md) gives an explicit circuit for the first case with vanishing error.
+These optima hold for the uniform prior and for the worst word. The [two-snapshot decoder](decoder.md) attains the finite-size optimum at $`t=2`$ with a polynomial number of gates.
 
 ## Exact reduction for any number of snapshots
 
@@ -26,7 +26,7 @@ Write $`M=2^{n-1}`$ and choose the representative with $`x_n=0`$. A row indexed 
 2^{-n/2} e^{i\phi |b|}(-1)^{x\cdot b}.
 ```
 
-Averaging over the phase kills exactly the matrix elements between different weights. Independence across rows therefore gives mutually orthogonal blocks indexed by the vector of weights $`K=(K_1,\ldots,K_t)`$. Their probabilities are independent of the word, with independent $`K_j\sim\mathrm{Bin}(n,1/2)`$. A receiver may measure these weights first. Indeed, any measurement has the same statistics if one discards its off-block entries, and arbitrary measurements within each block can be combined.
+Averaging over the phase sets the matrix elements between different weights to zero and leaves those within a weight unchanged. Independence across rows therefore gives mutually orthogonal blocks indexed by the vector of weights $`K=(K_1,\ldots,K_t)`$. Their probabilities are independent of the word, with independent $`K_j\sim\mathrm{Bin}(n,1/2)`$. A receiver may measure these weights first. Indeed, any measurement has the same statistics if one discards its off-block entries, and arbitrary measurements within each block can be combined.
 
 Fix the weights. To count amplitudes, draw independent uniform strings $`B_j`$ of weights $`K_j`$. Define
 
@@ -42,7 +42,7 @@ Write $`p=\sum_j K_j\bmod 2`$ and $`C_p=\{y:|y|\equiv p\bmod 2\}`$. All possible
 \sqrt{q_K(y)}\,(-1)^{x\cdot y}|y\rangle.
 ```
 
-Zero coefficients simply pad the label space. The classical draws above describe counts. Measuring the individual rows would destroy the signs.
+An isometry preserves the discrimination problem. Effects can be restricted to the support and extended arbitrarily on any added zero-amplitude labels. The classical draws above describe counts. Measuring all the individual bits in the computational basis would destroy the signs.
 
 **Readout.** The first $`n-1`$ coordinates specify $`y`$ within $`C_p`$, and the last bit contributes no sign for our representative. Erase that bit reversibly using parity and apply Hadamards to the others. The amplitude at the correct answer is $`M^{-1/2}\sum_y\sqrt{q_K(y)}`$, independent of the word.
 
@@ -52,7 +52,7 @@ Zero coefficients simply pad the label space. The classical draws above describe
 \sum_x\|\sqrt{E_x}|y\rangle\|^2=1.
 ```
 
-The signs do not affect this norm. The triangle inequality gives exactly the readout's upper bound. Since that readout equalizes all words, it is also minimax. Thus the finite-size answer is
+The signs do not affect this norm. By the triangle inequality the norm is at most $`\sum_y\sqrt{q_K(y)}`$. No measurement beats the Hadamard readout on average. Since that readout equalizes all words, it is also minimax. The finite-size answer is
 
 ```math
 P_{n,t}=\mathbb E_K\!
@@ -60,7 +60,7 @@ P_{n,t}=\mathbb E_K\!
 \left(\sum_{y\in C_p}\sqrt{q_K(y)}\right)^2\right].
 ```
 
-The inner score is the squared affinity of $`q_K`$ with the uniform distribution on $`C_p`$. A uniform XOR before conditioning would say little, since the receiver knows the weights.
+The inner score is the squared Bhattacharyya coefficient, or squared affinity, of $`q_K`$ with the uniform distribution on $`C_p`$. Before conditioning, the XOR is uniform on the full cube even with a single snapshot. Conditioning captures the information the receiver has about the weights.
 
 ## Finite-size checks
 
@@ -123,7 +123,7 @@ This is the projection onto the singleton characters. In particular $`\mathbb E_
 =O_t(n^{-2a}).
 ```
 
-Any fewer than $`n`$ label bits are fair and independent under $`U`$. The sum of their signs over all $`n`$ sites therefore has the same first four moments as the unrestricted sum. Its third moment is zero and its fourth is $`3n^2-2n`$ by pairing indices. Each weight factor is an independent copy of an unrestricted sign sum divided by $`n`$. Hence $`\mathbb E D^3=0`$ and
+Under $`U`$, any proper subset of the label bits is fair and independent. Each monomial of degree at most four involves at most four bits. Thus the sum of signs over all sites has the same first four moments as an unrestricted sum. Its third moment is zero and its fourth is $`3n^2-2n`$ by pairing indices. Each weight factor is an independent copy of an unrestricted sign sum divided by $`n`$. Hence $`\mathbb E D^3=0`$ and
 
 ```math
 \mathbb E D^4=(3n^2-2n)
@@ -145,7 +145,7 @@ g(z)&=\tfrac14 D^2+\tfrac12 DR
 
 To see this, first take $`|R|\le |D|\le 1/4`$. Then $`|z|\le 1/2`$, where Taylor's formula gives $`g(z)=z^2/4-z^3/8+O(z^4)`$. Replacing $`z^3`$ by $`D^3`$ costs at most $`7D^2|R|`$, bounded by a constant times $`D^4+R^2`$. Also $`g(z)^2\le z^4`$. Outside this region, $`D^2\le R^2+16D^4`$. Rationalizing the square root gives $`g(z)\le\min(z^2,|z|)`$ all the way to $`z=-1`$, so both $`g(z)`$ and its square are at most $`z^2`$. The remaining polynomial terms obey the same required bound using $`2|DR|\le D^2+R^2`$ and $`2|D|^3\le D^2+D^4`$.
 
-On averaging, the cross term vanishes by orthogonality and the cubic by symmetry of the low moments. The error is $`O_t(n^{-2a})`$. Jensen's inequality gives $`\mathbb E_K s_K^2\le\mathbb E g(\delta)^2=O_t(n^{-2a})`$. Substituting in the success identity leaves $`\mathbb E D^2/4`$ as claimed.
+On averaging, the cross term vanishes by orthogonality and the cubic by symmetry of the low moments. The expected remainder is $`O_t(n^{-2a})`$. Jensen's inequality gives $`\mathbb E_K s_K^2\le\mathbb E g(\delta)^2=O_t(n^{-2a})`$. Substitution gives the leading error $`\mathbb E D^2/4=1/(4n^{t-1})`$ as claimed.
 
 ## Provenance
 
