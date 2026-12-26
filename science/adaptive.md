@@ -18,19 +18,27 @@ Indeed the clean state has equatorial Bloch vector $`s_i u_j`$, and a phase flip
 
 Choose $`m=4k`$ pilot sites in advance with $`k\ge1`$ and $`N=n-m\ge 8`$. The pilot labels are unknown and count toward success.
 
-1. **Fit two directions.** Split the pilots into four groups of $`k`$. Measure shots 1 and 2 in the respective bases $`XX,XY,YX,YY`$. These are pairs of individual measurements. In each group average the products of the two signs. Assemble these four averages into a matrix $`B`$ with rows indexed by the first basis and columns by the second. The factor $`s_i^2=1`$ gives
+### 1. Fit two directions
 
-   ```math
-   \mathbb E B=c^2 u_1u_2^\top.
-   ```
+Split the pilots into four groups of $`k`$. Measure shots 1 and 2 in the respective bases $`XX,XY,YX,YY`$. These are pairs of individual measurements. In each group average the products of the two signs. Assemble these four averages into a matrix $`B`$ with rows indexed by the first basis and columns by the second. The factor $`s_i^2=1`$ gives
 
-   Choose unit vectors $`v_1,v_2`$ maximizing $`v_1^\top Bv_2`$, for example a paired set of leading left and right singular vectors. Any fixed rule for ties works. Reversing both vectors together preserves the fit.
+```math
+\mathbb E B=c^2 u_{1}u_{2}^\top.
+```
 
-2. **Keep agreements.** On the other $`N`$ sites measure shots 1 and 2 along $`v_1,v_2`$. Whenever the outcomes agree, record their common sign $`t_i`$ as the answer. Let $`A`$ be the number of agreements and $`D=N-A`$. If $`A\lt N/2`$, stop and guess the whole word uniformly.
+Choose unit vectors $`v_1,v_2`$ maximizing $`v_1^\top Bv_2`$, for example a paired set of leading left and right singular vectors. Any fixed rule for ties works. Reversing both vectors together preserves the fit.
 
-3. **Fit the last direction.** At the $`A`$ agreement sites measure shot 3 along $`X`$ on the first $`\lfloor A/2\rfloor`$ sites in index order and along $`Y`$ on the rest. Multiply each outcome by its recorded $`t_i`$. Let $`w`$ be the pair of group averages and set $`v_3=w/\|w\|`$. For $`w=0`$ use either sign of the $`X`$ axis with equal probability.
+### 2. Keep agreements
 
-4. **Finish the word.** On the $`m+D`$ unresolved sites, measure shot 3 along $`v_3`$ and keep the resulting signs. Return the word represented by all the signs, up to complement.
+On the other $`N`$ sites measure shots 1 and 2 along $`v_1,v_2`$. Whenever the outcomes agree, record their common sign $`t_i`$ as the answer. Let $`A`$ be the number of agreements and $`D=N-A`$. If $`A\lt N/2`$, stop and guess the whole word uniformly.
+
+### 3. Fit the last direction
+
+At the $`A`$ agreement sites measure shot 3 along $`X`$ on the first $`\lfloor A/2\rfloor`$ sites in index order and along $`Y`$ on the rest. Multiply each outcome by its recorded $`t_i`$. Let $`w`$ be the pair of group averages and set $`v_3=w/\|w\|`$. For $`w=0`$ use either sign of the $`X`$ axis with equal probability.
+
+### 4. Finish the word
+
+On the $`m+D`$ unresolved sites, measure shot 3 along $`v_3`$ and keep the resulting signs. Return the word represented by all the signs, up to complement.
 
 The receiver needs known laboratory axes and storage of unread qubits. There is no supplied phase reference or known label. Outside the pilots, the first shot must wait for pilot outcomes from both shots. At unresolved sites, the third shot must wait for the agreement sites' readout.
 
@@ -38,14 +46,14 @@ The receiver needs known laboratory axes and storage of unread qubits. There is 
 
 The two fitted axes can be accurate together or reversed together. For the analysis only, choose $`\sigma\in\{-1,1\}`$ so that $`a_j=\sigma u_j^\top v_j`$ satisfies $`a_1+a_2\ge0`$. We score each site against $`\sigma s_i`$ with that same orientation. This can only overestimate error modulo complement. The same orientation is used even if an estimate is poor.
 
-Set $`T=u_1u_2^\top`$ and $`R=\|B/c^2-T\|_F^2`$. The fit minimizes Frobenius distance to $`B/c^2`$ among unit outer products, since all have norm one. Comparing with $`T`$ and applying the triangle inequality gives
+Set $`T=u_{1}u_{2}^\top`$ and $`R=\|B/c^2-T\|_F^2`$. The fit minimizes Frobenius distance to $`B/c^2`$ among unit outer products, since all have norm one. Comparing with $`T`$ and applying the triangle inequality gives
 
 ```math
-2(1-a_1a_2)=\|v_1v_2^\top-T\|_F^2
+2(1-a_{1}a_{2})=\|v_1v_2^\top-T\|_F^2
 \le 4R.
 ```
 
-Since $`a_1a_2\le (a_1+a_2)^2/4\le (a_1+a_2)/2`$, we also have
+Since $`a_{1}a_{2}\le (a_1+a_2)^2/4\le (a_1+a_2)/2`$, we also have
 
 ```math
 \frac{1-a_1}{2}+\frac{1-a_2}{2}\le 2R.
@@ -60,7 +68,7 @@ e_1e_2\le ((e_1+e_2)/2)^2\le(p+R)^2.
 A disagreement has conditional probability
 
 ```math
-\frac{1-c^2 a_1a_2}{2}\le 2p+R.
+\frac{1-c^2 a_{1}a_{2}}{2}\le 2p+R.
 ```
 
 The common calibration can correlate errors across sites. This is why we need a fourth moment of the pilot fluctuations. Each entry of $`B-\mathbb E B`$ averages $`k`$ independent centered signs. Its variance is at most $`1/k`$ and its fourth moment at most $`3/k^2`$. Indeed a centered sign of original mean $`z`$ has fourth moment $`1+2z^2-3z^4\le3`$. In the fourth power of the sum only single-index and paired terms survive, bounded together by $`3k+3k(k-1)`$. Summing over the four entries and using Cauchy–Schwarz gives

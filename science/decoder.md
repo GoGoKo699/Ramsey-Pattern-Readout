@@ -34,16 +34,18 @@ P_{n,2}=2^{1-3n}\sum_{k,\ell=0}^n
 
 Keep $`y`$ unchanged as a control. Define a unitary $`V`$ starting on a blank first row and blank work bits. For each class $`c\in\{0,1\}`$, use counters $`m_c`$ for slots left and $`r_c`$ for ones still required among sites with $`y_i=c`$.
 
-1. Count $`h`$ into $`m_1`$. Use it to initialize $`m_0=n-h`$, $`r_1=a`$ and $`r_0=k-a`$. For unsupported weights set both desired counts to zero. They have no amplitude in the input state.
-2. Visit sites $`i=1,\ldots,n`$. Select class $`c=y_i`$ coherently. With $`m=m_c`$ and $`r=r_c`$, apply $`R_y(2\arcsin\sqrt{r/m})`$ to the unused first-row bit. Its action on zero is
+**1. Initialize the counters.** Count $`h`$ into $`m_1`$. Use it to initialize $`m_0=n-h`$, $`r_1=a`$ and $`r_0=k-a`$. For unsupported weights set both desired counts to zero. They have no amplitude in the input state.
 
-   ```math
-   |0\rangle\longmapsto
-   \sqrt{1-r/m}\,|0\rangle+\sqrt{r/m}\,|1\rangle.
-   ```
+**2. Prepare the next bit.** Visit sites $`i=1,\ldots,n`$. Select class $`c=y_i`$ coherently. With $`m=m_c`$ and $`r=r_c`$, apply $`R_y(2\arcsin\sqrt{r/m})`$ to the unused first-row bit. Its action on zero is
 
-   Use the identity for invalid counter inputs. On every reachable branch $`1\le m`$ and $`0\le r\le m`$. In particular $`r=0`$ and $`r=m`$ produce deterministic bits with positive amplitude.
-3. After each rotation, decrement $`m_c`$ and, controlled on the emitted bit being one, decrement $`r_c`$. Use modular arithmetic, which is reversible on the entire register and never wraps on a valid branch.
+```math
+|0\rangle\longmapsto
+\sqrt{1-r/m}\,|0\rangle+\sqrt{r/m}\,|1\rangle.
+```
+
+Use the identity for invalid counter inputs. On every reachable branch $`1\le m`$ and $`0\le r\le m`$. In particular $`r=0`$ and $`r=m`$ produce deterministic bits with positive amplitude.
+
+**3. Update the counters.** After each rotation, decrement $`m_c`$ and, controlled on the emitted bit being one, decrement $`r_c`$. Use modular arithmetic, which is reversible on the entire register and never wraps on a valid branch.
 
 For a class initially requiring $`r`$ ones in $`m`$ slots, the squared amplitude of any permitted sequence is $`r!(m-r)!/m!`$. Indeed, the denominators count down all slots while the two numerators count down ones and zeros separately. The two classes multiply, even when interleaved. All amplitudes are positive and every counter ends at zero. Therefore on supported labels,
 
