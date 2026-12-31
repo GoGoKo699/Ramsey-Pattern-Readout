@@ -33,3 +33,26 @@ python3 verification/calibration.py --n 1000 10000 --p 0.002 --trials 30000
 ```
 
 The simulation uses the simpler tuned strategy. The extra refinement in the noise proof is checked at the level of its response identity. These finite tests do not establish the asymptotic limits, test physical gate errors or optimize a finite separable POVM.
+
+## critical-noise
+
+[Proof](../science/critical-noise.md) · [Script](check_critical_noise.py)
+
+Three votes, c=.6, n up to 2^80, illustrative extra conditional error probabilities 1/L, 2/L and 1/n. Enumerate all 27 per-site coupled outcome types and exponentiate the exact bulk success using log1p. At the largest n the ideal exp(-3c squared) limit has a 1e-4 diagnostic band. The extra error sum is below 5.5e-5 and truncation of the bulk fraction below 1e-7.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_critical_noise.py
+```
+
+Expected output follows.
+
+```text
+20 bulk success 0.27460048 extra failures bound 0.23402557
+40 bulk success 0.33493246 extra failures bound 0.01409417
+60 bulk success 0.33929854 extra failures bound 0.00087903
+80 bulk success 0.33957689 extra failures bound 5.493e-05
+```
+
+Finite vote coupling is illustrative. The adaptive angle tail estimates and orientation are inherited from the pilot argument, with a separate conditional application on earlier outcomes.

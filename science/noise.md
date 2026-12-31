@@ -67,4 +67,8 @@ On the remaining sites the conditional errors are at most $`p+(\delta_j-b_j)^2/4
 P_{\mathrm{err}}=O(n^{-1/3}+p\sqrt n+np^2).
 ```
 
-This establishes the three-shot condition without noise calibration. The bounds locate the onset of reliability. The exact success at critical scaling and tolerance to other forms of storage noise remain open here.
+This establishes the three-shot condition without noise calibration. The bounds locate the onset of reliability. The [critical success curve](critical-noise.md) calculates the limit for independent flips. Other storage errors remain open.
+
+## Exact whole-pattern success at critical noise
+
+For three exposures and independent phase flips with p√n tending to c, individual measurements attain the joint upper limit exp(−3c²) without knowing either the phases or the noise level. See the [derivation and assumptions](critical-noise.md).

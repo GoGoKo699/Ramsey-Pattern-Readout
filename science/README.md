@@ -20,3 +20,7 @@ Trying to repeat that comparison separately on many pairs misses the benefit of 
 The comparison holds the input fixed and varies the access at readout. Two shots carry enough relational information to read the entire pattern. The joint receiver makes alternatives interfere across the array. In the three-shot protocol, the signs used to calibrate the last measurement come from the same unknown pattern. The price is an extra exposure, delayed readout and feedback.
 
 The separated bound is an asymptotic ceiling. Its attainability, the minimum growth of a sufficient block size, and hardware costs with constrained connectivity remain open here. The [finite checks](../verification/README.md) test specific probabilities and mechanisms.
+
+## Exact whole-pattern success at critical noise
+
+For three exposures and independent phase flips with p√n tending to c, individual measurements attain the joint upper limit exp(−3c²) without knowing either the phases or the noise level. [Proof](critical-noise.md) · [Calculation](../verification/check_critical_noise.py)

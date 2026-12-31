@@ -22,3 +22,8 @@ Recover the entire fixed binary phase pattern up to one global complement. Each 
 - [Tests, parameters and limits](verification/README.md)
 
 The two-shot block ceiling bounds a limit superior. Its attainability is open. The gate count assumes ideal rotations and arbitrary connectivity. Individual analyzers require classical feedback and storage of unread qubits. Reliability concerns the full pattern, with independent flips treated separately from the shared phase.
+
+## Exact whole-pattern success at critical noise
+
+- [Argument and assumptions](science/critical-noise.md) — For three exposures and independent phase flips with p√n tending to c, individual measurements attain the joint upper limit exp(−3c²) without knowing either the phases or the noise level.
+- [Finite example](verification/check_critical_noise.py) — Finite vote coupling is illustrative. The adaptive angle tail estimates and orientation are inherited from the pilot argument, with a separate conditional application on earlier outcomes.
