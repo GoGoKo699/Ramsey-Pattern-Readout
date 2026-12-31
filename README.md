@@ -31,6 +31,12 @@ python3 verification/run_all.py
 
 The checks include direct quantum-state calculations, a reversible scan simulation and a statistical test of the calibration protocol. The asymptotic claims rely on the proofs.
 
+## Exact whole-pattern success at critical noise
+
+For three exposures and independent phase flips with p√n tending to c, individual measurements attain the joint upper limit exp(−3c²) without knowing either the phases or the noise level.
+
+[Proof and scope](science/critical-noise.md) · [Reproduce the calculation](verification/README.md#critical-noise)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
